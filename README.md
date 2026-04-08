@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brian Nguyen — Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS v4**.
 
-First, run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # serve production build
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Customize
 
-## Learn More
+- **Copy & links**: edit [`lib/site.ts`](lib/site.ts) (name, bio, email, LinkedIn, GitHub).
+- **SEO defaults**: [`lib/metadata.ts`](lib/metadata.ts) pulls from `site`; extend `openGraph` / `twitter` as needed.
+- **Fonts**: [`lib/fonts.ts`](lib/fonts.ts) (Instrument Serif / Sans, JetBrains Mono).
+- **Design tokens**: [`app/globals.css`](app/globals.css) (`@theme`, header glass utilities).
 
-To learn more about Next.js, take a look at the following resources:
+## Structure (atomic layout)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `components/ui/` — atoms (`Button`, `NavLink`, `Container`, …)
+- `components/molecules/` — `HeaderNav`, `ContactCTA`, `SocialLinkRow`
+- `components/sections/` — `Hero`, `About`, `Contact`
+- `components/layout/` — `Header` (sticky glass), `Footer`
+- `components/templates/` — `SiteShell`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Anchor targets: `#home`, `#about`, `#contact`.
 
-## Deploy on Vercel
+## Project name vs folder
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The npm package name is `brian-portfolio` (URL-safe). The repo folder can be named anything (e.g. `Brian's Portfolio`).
